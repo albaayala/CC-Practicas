@@ -101,13 +101,13 @@ Tras aplicar el código, `terraform plan` confirma que la infraestructura real c
 No changes. Your infrastructure matches the configuration.
 ```
 
-Trazas: [`01-estado-deseado.txt`](../docs/hito3/01-estado-deseado.txt) y [`01-recursos.txt`](../docs/hito3/01-recursos.txt) (los 17 recursos del estado).
+Trazas: [`01-estado-deseado.txt`](01-estado-deseado.txt) y [`01-recursos.txt`](01-recursos.txt) (los 17 recursos del estado).
 
 | Captura | |
 |---|---|
-| Despliegue de la capa de cómputo y persistencia: `Apply complete! Resources: 5 added` | ![apply inicial](../docs/imgs/hito3/primer_apply.png) |
-| Recursos del grupo `rg-ccpracticas` en el portal | ![recursos](../docs/imgs/hito3/grupos_ccpracticas.png) |
-| `terraform plan` sin diferencias | ![sin cambios](../docs/imgs/hito3/reconciliacion.png) |
+| Despliegue de la capa de cómputo y persistencia: `Apply complete! Resources: 5 added` | ![apply inicial](../imgs/hito3/primer_apply.png) |
+| Recursos del grupo `rg-ccpracticas` en el portal | ![recursos](../imgs/hito3/grupos_ccpracticas.png) |
+| `terraform plan` sin diferencias | ![sin cambios](../imgs/hito3/reconciliacion.png) |
 
 ### Fase 2: inducción de deriva
 
@@ -115,12 +115,12 @@ Desde el portal web de Azure se modifica a mano la regla `permitir-ssh-admin` de
 
 | Antes | Después |
 |---|---|
-| ![reglas antes](../docs/imgs/hito3seguridad_antes.png) | ![reglas después](../docs/imgs/hito3/seguridad_despues_2.png) |
-| ![regla antes](../docs/imgs/hito3/seguridad_antes1.png) | ![regla después](../docs/imgs/hito3/seguridad_despues.png) |
+| ![reglas antes](../imgs/hito3/seguridad_antes.png) | ![reglas después](../imgs/hito3/seguridad_despues_2.png) |
+| ![regla antes](../imgs/hito3/seguridad_antes1.png) | ![regla después](../imgs/hito3/seguridad_despues.png) |
 
 ### Fase 3: observación
 
-`terraform plan` detecta la discrepancia entre lo declarado y lo observado ([`02-plan-con-deriva.txt`](../docs/hito3/02-plan-con-deriva.txt)):
+`terraform plan` detecta la discrepancia entre lo declarado y lo observado ([`02-plan-con-deriva.txt`](02-plan-con-deriva.txt)):
 
 ```
   # module.network.azurerm_network_security_group.publica will be updated in-place
@@ -141,32 +141,32 @@ El recurso afectado es el grupo de seguridad. Terraform trata `security_rule` co
 
 | | |
 |---|---|
-| ![plan, resumen](../docs/imgs/hito3/plan_1_cambio.png) | ![plan, regla afectada](../docs/imgs/hito3/plan_cambio.png) |
+| ![plan, resumen](../imgs/hito3/plan_1_cambio.png) | ![plan, regla afectada](../imgs/hito3/plan_cambio.png) |
 
 ### Fase 4: reconciliación
 
-`terraform apply` corrige el recurso y devuelve la infraestructura al estado definido en el código ([`03-reconciliacion.txt`](../docs/hito3/03-reconciliacion.txt)):
+`terraform apply` corrige el recurso y devuelve la infraestructura al estado definido en el código ([`03-reconciliacion.txt`](03-reconciliacion.txt)):
 
 ```
 module.network.azurerm_network_security_group.publica: Modifications complete after 4s
 Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
 ```
 
-Un nuevo `terraform plan` vuelve a mostrar `No changes` ([`04-sin-deriva.txt`](../docs/hito3/04-sin-deriva.txt)).
+Un nuevo `terraform plan` vuelve a mostrar `No changes` ([`04-sin-deriva.txt`](04-sin-deriva.txt)).
 
 | | |
 |---|---|
-| ![apply](../docs/imgs/hito3/cambios_apply.png) | ![sin cambios](../docs/imgs/hito3/reconcilicacion.png) |
+| ![apply](../imgs/hito3/cambios_apply.png) | ![sin cambios](../imgs/hito3/reconciliacion.png) |
 
 ## 6. Verificación de apagado (*teardown*)
 
-La infraestructura se destruye al terminar para que no genere costes fuera de las horas de laboratorio ([`05-destroy.txt`](../docs/hito3/05-destroy.txt)):
+La infraestructura se destruye al terminar para que no genere costes fuera de las horas de laboratorio ([`05-destroy.txt`](05-destroy.txt)):
 
 ```
 Destroy complete! Resources: 17 destroyed.
 ```
 
-Después se comprueba que el grupo de recursos ya no existe ([`06-verificacion.txt`](../docs/hito3/06-verificacion.txt)):
+Después se comprueba que el grupo de recursos ya no existe ([`06-verificacion.txt`](06-verificacion.txt)):
 
 ```
 ERROR: (ResourceGroupNotFound) Resource group 'rg-ccpracticas' could not be found.
@@ -174,8 +174,8 @@ ERROR: (ResourceGroupNotFound) Resource group 'rg-ccpracticas' could not be foun
 
 | | |
 |---|---|
-| ![destroy](../docs/imgs/hito3/destroy1.png) | ![verificación](../docs/imgs/hito3/destroy2.png) |
-| ![grupos tras destroy](../docs/imgs/hito3/gruporecursos.png) | |
+| ![destroy](../imgs/hito3/destroy1.png) | ![verificación](../imgs/hito3/destroy2.png) |
+| ![grupos tras destroy](../imgs/hito3/gruporecursos.png) | |
 
 En el portal solo quedan `rg-tfstate` (el estado remoto, creado a propósito fuera de Terraform) y `NetworkWatcherRG`, que crea Azure automáticamente para cada región con redes y no tiene coste.
 
