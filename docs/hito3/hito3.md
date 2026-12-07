@@ -105,9 +105,9 @@ Trazas: [`01-estado-deseado.txt`](../docs/hito3/01-estado-deseado.txt) y [`01-re
 
 | Captura | |
 |---|---|
-| Despliegue de la capa de cómputo y persistencia: `Apply complete! Resources: 5 added` | ![apply inicial](../docs/hito3/img/primer_apply.png) |
-| Recursos del grupo `rg-ccpracticas` en el portal | ![recursos](../docs/hito3/img/grupos_ccpracticas.png) |
-| `terraform plan` sin diferencias | ![sin cambios](../docs/hito3/img/reconcilicacion.png) |
+| Despliegue de la capa de cómputo y persistencia: `Apply complete! Resources: 5 added` | ![apply inicial](../docs/imgs/hito3/primer_apply.png) |
+| Recursos del grupo `rg-ccpracticas` en el portal | ![recursos](../docs/imgs/hito3/grupos_ccpracticas.png) |
+| `terraform plan` sin diferencias | ![sin cambios](../docs/imgs/hito3/reconciliacion.png) |
 
 ### Fase 2: inducción de deriva
 
@@ -115,8 +115,8 @@ Desde el portal web de Azure se modifica a mano la regla `permitir-ssh-admin` de
 
 | Antes | Después |
 |---|---|
-| ![reglas antes](../docs/hito3/img/seguridad_antes.png) | ![reglas después](../docs/hito3/img/seguridad_despues_2.png) |
-| ![regla antes](../docs/hito3/img/seguridad_antes1.png) | ![regla después](../docs/hito3/img/seguridad_despues.png) |
+| ![reglas antes](../docs/imgs/hito3seguridad_antes.png) | ![reglas después](../docs/imgs/hito3/seguridad_despues_2.png) |
+| ![regla antes](../docs/imgs/hito3/seguridad_antes1.png) | ![regla después](../docs/imgs/hito3/seguridad_despues.png) |
 
 ### Fase 3: observación
 
@@ -141,7 +141,7 @@ El recurso afectado es el grupo de seguridad. Terraform trata `security_rule` co
 
 | | |
 |---|---|
-| ![plan, resumen](../docs/hito3/img/plan_1_cambio.png) | ![plan, regla afectada](../docs/hito3/img/plan_cambio.png) |
+| ![plan, resumen](../docs/imgs/hito3/plan_1_cambio.png) | ![plan, regla afectada](../docs/imgs/hito3/plan_cambio.png) |
 
 ### Fase 4: reconciliación
 
@@ -156,7 +156,7 @@ Un nuevo `terraform plan` vuelve a mostrar `No changes` ([`04-sin-deriva.txt`](.
 
 | | |
 |---|---|
-| ![apply](../docs/hito3/img/cambios_apply.png) | ![sin cambios](../docs/hito3/img/reconcilicacion.png) |
+| ![apply](../docs/imgs/hito3/cambios_apply.png) | ![sin cambios](../docs/imgs/hito3/reconcilicacion.png) |
 
 ## 6. Verificación de apagado (*teardown*)
 
@@ -174,8 +174,8 @@ ERROR: (ResourceGroupNotFound) Resource group 'rg-ccpracticas' could not be foun
 
 | | |
 |---|---|
-| ![destroy](../docs/hito3/img/destroy1.png) | ![verificación](../docs/hito3/img/destroy2.png) |
-| ![grupos tras destroy](../docs/hito3/img/gruporecursos.png) | |
+| ![destroy](../docs/imgs/hito3/destroy1.png) | ![verificación](../docs/imgs/hito3/destroy2.png) |
+| ![grupos tras destroy](../docs/imgs/hito3/gruporecursos.png) | |
 
 En el portal solo quedan `rg-tfstate` (el estado remoto, creado a propósito fuera de Terraform) y `NetworkWatcherRG`, que crea Azure automáticamente para cada región con redes y no tiene coste.
 
