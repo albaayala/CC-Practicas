@@ -1,0 +1,2 @@
+ip_admin = "/32"
+clave_ssh_publica = "cambiar por la clave .pub generada"
