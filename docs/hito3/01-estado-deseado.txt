@@ -1,0 +1,23 @@
+azurerm_resource_group.principal: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas]
+module.network.azurerm_route_table.privada: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/routeTables/rt-privada-ccpracticas]
+module.compute.azurerm_public_ip.vm: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/publicIPAddresses/pip-ccpracticas]
+module.network.azurerm_route_table.publica: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/routeTables/rt-publica-ccpracticas]
+module.storage.azurerm_managed_disk.datos: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Compute/disks/disk-datos-ccpracticas]
+module.network.azurerm_network_security_group.privada: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/networkSecurityGroups/nsg-privada-ccpracticas]
+module.network.azurerm_virtual_network.red: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/virtualNetworks/vnet-ccpracticas]
+module.network.azurerm_network_security_group.publica: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/networkSecurityGroups/nsg-publica-ccpracticas]
+module.network.azurerm_subnet.privada: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/virtualNetworks/vnet-ccpracticas/subnets/snet-privada]
+module.network.azurerm_subnet.publica: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/virtualNetworks/vnet-ccpracticas/subnets/snet-publica]
+module.network.azurerm_subnet_route_table_association.privada: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/virtualNetworks/vnet-ccpracticas/subnets/snet-privada]
+module.network.azurerm_subnet_network_security_group_association.privada: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/virtualNetworks/vnet-ccpracticas/subnets/snet-privada]
+module.network.azurerm_subnet_network_security_group_association.publica: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/virtualNetworks/vnet-ccpracticas/subnets/snet-publica]
+module.network.azurerm_subnet_route_table_association.publica: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/virtualNetworks/vnet-ccpracticas/subnets/snet-publica]
+module.compute.azurerm_network_interface.vm: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Network/networkInterfaces/nic-ccpracticas]
+module.compute.azurerm_linux_virtual_machine.vm: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Compute/virtualMachines/vm-ccpracticas]
+module.compute.azurerm_virtual_machine_data_disk_attachment.datos: Refreshing state... [id=/subscriptions/<subscription-id>/resourceGroups/rg-ccpracticas/providers/Microsoft.Compute/virtualMachines/vm-ccpracticas/dataDisks/disk-datos-ccpracticas]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Releasing state lock. This may take a few moments...

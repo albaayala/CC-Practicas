@@ -1,0 +1,3 @@
+ERROR: (ResourceGroupNotFound) Resource group 'rg-ccpracticas' could not be found.
+Code: ResourceGroupNotFound
+Message: Resource group 'rg-ccpracticas' could not be found.

@@ -1,0 +1,17 @@
+azurerm_resource_group.principal
+module.compute.azurerm_linux_virtual_machine.vm
+module.compute.azurerm_network_interface.vm
+module.compute.azurerm_public_ip.vm
+module.compute.azurerm_virtual_machine_data_disk_attachment.datos
+module.network.azurerm_network_security_group.privada
+module.network.azurerm_network_security_group.publica
+module.network.azurerm_route_table.privada
+module.network.azurerm_route_table.publica
+module.network.azurerm_subnet.privada
+module.network.azurerm_subnet.publica
+module.network.azurerm_subnet_network_security_group_association.privada
+module.network.azurerm_subnet_network_security_group_association.publica
+module.network.azurerm_subnet_route_table_association.privada
+module.network.azurerm_subnet_route_table_association.publica
+module.network.azurerm_virtual_network.red
+module.storage.azurerm_managed_disk.datos
