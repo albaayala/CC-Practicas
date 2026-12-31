@@ -1,0 +1,26 @@
+#cloud-config
+write_files:
+  - path: /etc/docker/daemon.json
+    content: |
+      {"data-root": "/datos/docker"}
+runcmd:
+  - |
+    set -eu
+    DISCO=""
+    for i in $(seq 1 60); do
+      for d in /dev/disk/azure/scsi1/lun0 /dev/disk/azure/data/by-lun/0; do
+        if [ -e "$d" ]; then DISCO="$d"; fi
+      done
+      [ -n "$DISCO" ] && break
+      sleep 5
+    done
+    [ -n "$DISCO" ] || { echo "Disco de datos no encontrado"; exit 1; }
+    blkid "$DISCO" >/dev/null 2>&1 || mkfs.ext4 -F "$DISCO"
+    mkdir -p /datos
+    UUID=$(blkid -s UUID -o value "$DISCO")
+    grep -q "$UUID" /etc/fstab || echo "UUID=$UUID /datos ext4 defaults,nofail 0 2" >> /etc/fstab
+    mount -a
+    mkdir -p /datos/docker /datos/app
+  - apt-get update
+  - DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io docker-compose-v2
+  - usermod -aG docker azureuser

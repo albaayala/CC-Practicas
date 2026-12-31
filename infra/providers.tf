@@ -13,9 +13,11 @@ terraform {
     storage_account_name = "tfstate776115893"
     container_name       = "tfstate"
     key                  = "cc-practicas.tfstate"
+    use_azuread_auth      = true
   }
 }
 
 provider "azurerm" {
   features {}
+  resource_provider_registrations = "none"
 }

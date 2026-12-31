@@ -24,6 +24,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
   location                        = var.ubicacion
   resource_group_name             = var.grupo_recursos
   size                            = var.tamano
+  custom_data = base64encode(file("${path.module}/cloud-init.yaml"))
   admin_username                  = var.usuario_admin
   network_interface_ids           = [azurerm_network_interface.vm.id]
   disable_password_authentication = true

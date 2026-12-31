@@ -1,6 +1,15 @@
 variable "ubicacion" {
   type    = string
   default = "spaincentral"
+
+  validation {
+    condition = contains(
+      ["spaincentral", "italynorth", "austriaeast", "polandcentral", "francecentral",
+      "germanywestcentral", "northeurope", "westeurope", "swedencentral"],
+      var.ubicacion
+    )
+    error_message = "La región debe pertenecer a la Unión Europea (RGPD)."
+  }
 }
 
 variable "nombre" {
